@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">صدى</string>
+    <string name="nav_control">التحكم</string>
+    <string name="nav_devices">السماعات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="cd_headphones_hero">صورة توضيحية لسماعة بلوتوث لاسلكية</string>
+    <string name="cd_toggle_theme">تبديل الوضع الليلي والنهاري</string>
+    <string name="cd_volume_up">رفع الصوت</string>
+    <string name="cd_volume_down">خفض الصوت</string>
+    <string name="cd_mute_toggle">كتم أو إلغاء كتم الصوت</string>
+    <string name="cd_refresh_devices">تحديث حالة السماعة المتصلة</string>
+    <string name="cd_delete_profile">حذف ملف السماعة</string>
+    <string name="cd_apply_profile">تطبيق ملف السماعة</string>
+</resources>

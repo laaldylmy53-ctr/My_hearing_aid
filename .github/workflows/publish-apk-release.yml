@@ -1,0 +1,46 @@
+name: Publish Prebuilt Debug APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "release-assets/app-debug.apk"
+      - ".github/workflows/publish-apk-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify prebuilt APK
+        run: |
+          APK="release-assets/app-debug.apk"
+          test -f "$APK"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          echo "Verified $APK ($(stat -c%s "$APK") bytes)"
+          sha256sum "$APK"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest-debug"
+          APK="release-assets/app-debug.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --latest --notes "Prebuilt debug APK compiled in Google AI Studio. Package: \`com.aistudio.btaudio.sadaqx\`"
+          else
+            gh release create "$TAG" "$APK" \
+              --title "Sada Debug APK (Latest)" \
+              --notes "Prebuilt debug APK compiled in Google AI Studio. Package: \`com.aistudio.btaudio.sadaqx\`" \
+              --latest
+          fi
+          echo "Permanent direct download URL:"
+          echo "https://github.com/${{ github.repository }}/releases/latest/download/app-debug.apk"

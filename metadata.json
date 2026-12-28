@@ -1,0 +1,6 @@
+{
+  "name": "صدى",
+  "description": "تطبيق عربي للتحكم بصوت سماعات البلوتوث ومعادل الصوت وإعدادات كل سماعة تلقائياً.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
